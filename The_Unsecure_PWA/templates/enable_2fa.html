@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two-Factor Authentication</title>
+</head>
+<body>
+    <h2>Scan this QR code with Google Authenticator</h2>
+
+    <img src="{{ qr_path }}" alt="QR Code">
+
+    <form method="POST" action="/verify_2fa">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="token" placeholder="Enter 6-digit code">
+        <button type="submit">Verify</button>
+    </form>
+</body>
+</html>
+
+
